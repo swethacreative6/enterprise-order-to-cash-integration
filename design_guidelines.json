@@ -1,0 +1,111 @@
+{
+  "theme": "dark",
+  "app_context": "Enterprise Integration Operations Dashboard for MuleSoft/Boomi-style architecture with Landing Page.",
+  "typography": {
+    "headings": {
+      "font_family": "Chivo",
+      "styles": "tracking-tight, highly geometric and authoritative. text-5xl max for hero.",
+      "weights": ["font-light", "font-medium", "font-black"]
+    },
+    "body": {
+      "font_family": "IBM Plex Sans",
+      "styles": "leading-relaxed, optimal legibility for technical data"
+    },
+    "mono": {
+      "font_family": "JetBrains Mono",
+      "styles": "tracking-tighter, used for ALL Correlation IDs, TPM metrics, Latency numbers, logs, and technical badges.",
+      "weights": ["font-normal", "font-medium"]
+    },
+    "rules": "Never use Inter for headings. Keep hierarchy tight (max 2 steps jump)."
+  },
+  "colors": {
+    "archetype": "RETRO-FUTURISM (The 'Terminal' Look) mixed with SWISS HIGH-CONTRAST",
+    "base": {
+      "background": "#0A0A0B",
+      "surface": "#121214",
+      "surface_hover": "#1E1E22",
+      "border": "#27272A"
+    },
+    "text": {
+      "primary": "#F8FAFC",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "brand": {
+      "primary": "#F97316",
+      "primary_hover": "#EA580C",
+      "accent": "#3B82F6"
+    },
+    "status": {
+      "success": "#10B981",
+      "in_progress": "#F59E0B",
+      "failed": "#EF4444",
+      "info": "#3B82F6"
+    },
+    "rules": "Avoid generic purple gradients. Use sharp status colors on extreme dark backgrounds. Rely on 1px solid borders rather than drop shadows."
+  },
+  "visual_enhancers": {
+    "surfaces": "GRID BORDERS (The 'Technical' Look): border-collapse style layouts for KPI matrices and transaction tables. Cards have flat backgrounds, 1px subtle borders (border-border), no shadow.",
+    "effects": "Use 'Tracing Beam' (Aceternity style) concept for the high-end marketing hero. Subtle background grids (grid paper style with opacity 0.05) on the dashboard.",
+    "borders": "1px crisp inner borders to define layers."
+  },
+  "components": {
+    "cards": "High-density Bento layout. Minimal padding (p-4 to p-6). No rounded corners on data tables, use max rounded-md on isolated widgets.",
+    "badges": "Monospaced font. bg-opacity-10 of the status color with a 1px border of the status color. Example: text-emerald-400 border-emerald-400/50 bg-emerald-400/10.",
+    "buttons": "Sharp corners (rounded-none or rounded-sm). High contrast focus states (focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#0A0A0B] focus:ring-brand-primary).",
+    "tables": "Dense. Row hover should slightly lighten the surface (hover:bg-[#1E1E22]). Use monospaced fonts for IDs and Latency cells.",
+    "timeline": "Vertical stepper inside the Transaction Detail drawer. Dashed connector lines (border-dashed border-border). Pulse effect (animate-pulse) on the dot of the 'In-Progress' step.",
+    "drawer": "Transaction detail must slide in from right using framer-motion (Sheet/Drawer component), heavily blurring the background (backdrop-blur-sm)."
+  },
+  "layouts": {
+    "landing": "Swiss Grid. Asymmetrical column distribution. Hero text huge and left-aligned. Use the abstract data network image as a dark, low-opacity background element.",
+    "dashboard": "Mobile-first but optimized for ultra-wide desktop. Sidebar navigation (fixed) + main content area. Dashboard overview must feature a dense grid-cols-4 layout for KPIs.",
+    "spacing": "Generous spacing on landing page (p-16, p-24). Very dense spacing on Dashboard tables (p-2, p-3) for data scanability."
+  },
+  "motion": {
+    "micro_interactions": "Hover states on all buttons and table rows. Pulse effect for 'In-Progress' badges and active timeline nodes.",
+    "page_transitions": "Fade and slight slide-up on dashboard mount.",
+    "drawers": "Smooth slide-in with spring physics (framer-motion)."
+  },
+  "accessibility": {
+    "contrast": "Maintain 4.5:1 ratio for all text. Use specific focus rings.",
+    "data_testid": "ALL interactive and key elements MUST include data-testid. Example: data-testid='order-submit-button', data-testid='retry-dlq-button'."
+  },
+  "media": {
+    "icons": "lucide-react (stroke-width 1.5 for a sharper, more technical feel).",
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1644088379091-d574269d422f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2ODh8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRhdGElMjBuZXR3b3JrJTIwbm9kZXN8ZW58MHx8fHwxNzg3NzY2Mjk1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Blue abstract background with lines and dots. Ideal for the landing page hero background (at low opacity, e.g., 20%) to signify data flowing in a network."
+      }
+    ]
+  },
+  "3d_libraries": {
+    "recommendation": "Use framer-motion for UI transitions and recharts for metric visualization. 3D is not mandatory, but a simple SVG/Canvas animated data flow (particle lines) can enhance the landing page hero."
+  },
+  "instructions_to_main_agent": [
+    "Install dependencies: yarn add framer-motion recharts lucide-react sonner",
+    "Install fonts via Google Fonts in index.css: @import url('https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');",
+    "Set dark mode as default. Background #0A0A0B.",
+    "Implement the landing page at route '/' and the dashboard at '/dashboard'.",
+    "Build the 'Order Submission Portal' as a form on the dashboard to trigger mock transactions.",
+    "The transaction table should include statuses: Received, Validated, Transformed, CRM Lookup, ERP Submit, Warehouse Submit, Completed, Failed.",
+    "Implement the Drawer (Transaction Detail) with a vertical timeline component showing step-by-step latency.",
+    "Implement DLQ page showing failed transactions with a 'Replay' action.",
+    "Add a 'Simulator Controls' panel allowing users to toggle external service failures (e.g., 'Fail ERP', 'Fail Warehouse').",
+    "Use Shadcn UI patterns but strictly customize them to match the dark 'Terminal/Technical' theme.",
+    "Do NOT use complete transparent background in header, overlays, any surface that has content under it. Example: Dropdown with transparent background"
+  ],
+  "UNIVERSAL_GUIDELINES": [
+    "You tend to converge toward generic, 'on distribution' outputs. Avoid this.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters where appropriate (e.g., Sticky Headers).",
+    "Do NOT apply `transition: all` universally. Target specific properties.",
+    "Do NOT center align the app container (.App { text-align: center; }).",
+    "Never use placeholder AI emojis.",
+    "Always implement toast notifications using `sonner`.",
+    "Ensure all interactive elements have hover and focus states.",
+    "All components must be in .js/.jsx, not .tsx.",
+    "All interactive and key informational elements MUST include a `data-testid` attribute to facilitate robust automated testing."
+  ]
+}
