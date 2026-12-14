@@ -2,7 +2,7 @@
 
 A production-style **MuleSoft / Boomi–flavoured** portfolio project that simulates
 an enterprise integration landscape and orchestrates a customer order across
-CRM, ERP and Warehouse systems.
+CRM, ERP and Warehouse systems. 
 
 See `/app/memory/PRD.md` and the in-app OpenAPI docs at `{BACKEND_URL}/docs`.
 
